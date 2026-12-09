@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AccessLearn | Accessible Learning Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">A.</span> AccessLearn</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#catalog">Courses</a>
+      <a href="#account">Student Login</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#cart">Cart (<span id="count">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">OPEN LEARNING / BUILT FOR EVERYONE</p>
+        <h1>Make room<br>for your <em>next skill.</em></h1>
+        <p>Explore practical technology courses, accessible learning formats and a personal space to track your progress.</p>
+        <div class="hero-actions"><a class="btn" href="#catalog">Explore courses ↗</a><a class="outline" href="#account">Student sign in</a></div>
+        <div class="hero-meta"><span>04 courses</span><span>20 lessons</span><span>Self-paced learning</span></div>
+      </div>
+      <div class="hero-photo"><img src="assets/course-1.jpg" alt="Laptop displaying code on a study desk"><div class="photo-tag"><span>01 / LEARN DIFFERENTLY</span><strong>Knowledge without barriers.</strong></div></div>
+    </section>
+    <div class="layout" id="catalog">
+      <section class="catalog" aria-labelledby="catalogTitle">
+        <p class="eyebrow dark">THE COURSE LIBRARY</p>
+        <h2 id="catalogTitle">Find your next course.</h2>
+        <p class="muted">Build foundations in the skills that matter.</p>
+        <label for="search">Find a course</label>
+        <input id="search" type="search" placeholder="Search by course name...">
+        <div class="filters" id="filters" aria-label="Course categories">
+          <button class="active" data-category="All">All</button>
+          <button data-category="Programming">Programming</button>
+          <button data-category="Databases">Databases</button>
+          <button data-category="Web Design">Web Design</button>
+          <button data-category="Security">Security</button>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+    </div>
+    <aside class="panel cart" id="cart">
+        <p class="eyebrow dark">ENROLLMENT / CHECKOUT</p><h2>Course billing</h2>
+        <p class="muted">Review selected seats</p>
+        <div id="cartItems"></div>
+        <div class="bill-row">Subtotal <strong id="subtotal">₹0.00</strong></div>
+        <div class="bill-row">GST (18%) <strong id="tax">₹0.00</strong></div>
+        <div class="bill-row total">Total <strong id="grandTotal">₹0.00</strong></div>
+        <button class="btn full" id="checkout">Pay and Continue</button>
+        <p class="muted" id="cartMessage" role="status">Demo payment only.</p>
+    </aside>
+    <section class="panel account" id="account">
+      <div>
+        <p class="eyebrow dark">YOUR LEARNING SPACE</p><h2>Student login</h2>
+        <p class="muted">Demo: student / 1234</p>
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" required>
+          <button class="btn">Login</button>
+        </form>
+        <p id="loginMessage" role="status"></p>
+      </div>
+      <div>
+        <h2>Registration validation</h2>
+        <p class="muted">Practice form; no real account is created.</p>
+        <form id="registerForm">
+          <label for="fullname">Full name</label>
+          <input id="fullname" required>
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+          <label for="newPassword">Password (at least 8 characters)</label>
+          <input id="newPassword" type="password" minlength="8" required>
+          <button class="btn">Validate registration</button>
+        </form>
+        <p id="registerMessage" role="status"></p>
+      </div>
+    </section>
+    <section class="panel dashboard" id="dashboard">
+      <div class="section-head">
+        <div><p class="eyebrow dark">YOUR LEARNING SPACE</p><h2>Student dashboard</h2></div>
+        <button class="btn" id="logout" hidden>Logout</button>
+      </div>
+      <p id="dashboardMessage">Sign in to view your dashboard.</p>
+      <div id="studentArea" hidden>
+        <div class="stats">
+          <div><span>Courses enrolled</span><strong id="enrolled">0</strong></div>
+          <div><span>Amount paid (demo)</span><strong id="paid">₹0.00</strong></div>
+          <div><span>Latest quiz score</span><strong id="score">Not attempted</strong></div>
+        </div>
+        <h3>Your courses</h3>
+        <ul id="enrolledList"></ul>
+        <div id="learningArea" hidden>
+          <div class="learning-grid">
+            <section>
+              <h3>Learning resources &amp; lessons</h3>
+              <label for="courseSelect">Enrolled course</label>
+              <select id="courseSelect"></select>
+              <label for="lessonSelect">Lesson</label>
+              <select id="lessonSelect"></select>
+              <p id="resourceNote" class="note"></p>
+              <label for="fontSize">Text size</label>
+              <input id="fontSize" type="range" min="14" max="24" value="16">
+              <button class="btn" id="complete">Mark lesson complete</button>
+            </section>
+            <section>
+              <h3>Progress tracking</h3>
+              <progress id="progress" max="100" value="0"></progress>
+              <p id="progressText" role="status"></p>
+              <h3>Quiz and assessment</h3>
+              <form id="quizForm">
+                <fieldset>
+                  <legend>Which module stores student completion?</legend>
+                  <label><input type="radio" name="answer" value="progress" required> Progress</label>
+                  <label><input type="radio" name="answer" value="lessons"> Lessons</label>
+                  <label><input type="radio" name="answer" value="login"> Login</label>
+                  <label><input type="radio" name="answer" value="report"> Report</label>
+                </fieldset>
+                <button class="btn">Submit quiz</button>
+              </form>
+              <p id="quizMessage" role="status"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><strong>AccessLearn.</strong><span>Accessible learning resources • 26CS101 • Team 9 · SKCET</span><span>© 2026</span></footer>
+</body>
+</html>
