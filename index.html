@@ -3,136 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AccessLearn | Accessible Learning Portal</title>
+  <meta name="description" content="AccessLearn accessible course learning platform">
+  <title>AccessLearn | Learning Platform</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">A.</span> AccessLearn</a>
-    <nav aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="AccessLearn home">
+      <span class="brand-mark" aria-hidden="true">A.</span>
+      <span>AccessLearn</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+      <span class="sr-only">Open navigation</span><span aria-hidden="true">Menu</span>
+    </button>
+    <nav id="mainNav" aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#catalog">Courses</a>
-      <a href="#account">Student Login</a>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#cart">Cart (<span id="count">0</span>)</a>
+      <a href="#catalog">Explore courses</a>
+      <a href="#resources">Resources</a>
+      <a href="#account" id="authLink">Sign in</a>
+      <a class="cart-link" href="#cart">Cart <span id="cartCount">0</span></a>
     </nav>
   </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">OPEN LEARNING / BUILT FOR EVERYONE</p>
-        <h1>Make room<br>for your <em>next skill.</em></h1>
-        <p>Explore practical technology courses, accessible learning formats and a personal space to track your progress.</p>
-        <div class="hero-actions"><a class="btn" href="#catalog">Explore courses ↗</a><a class="outline" href="#account">Student sign in</a></div>
-        <div class="hero-meta"><span>04 courses</span><span>20 lessons</span><span>Self-paced learning</span></div>
-      </div>
-      <div class="hero-photo"><img src="assets/course-1.jpg" alt="Laptop displaying code on a study desk"><div class="photo-tag"><span>01 / LEARN DIFFERENTLY</span><strong>Knowledge without barriers.</strong></div></div>
-    </section>
-    <div class="layout" id="catalog">
-      <section class="catalog" aria-labelledby="catalogTitle">
-        <p class="eyebrow dark">THE COURSE LIBRARY</p>
-        <h2 id="catalogTitle">Find your next course.</h2>
-        <p class="muted">Build foundations in the skills that matter.</p>
-        <label for="search">Find a course</label>
-        <input id="search" type="search" placeholder="Search by course name...">
-        <div class="filters" id="filters" aria-label="Course categories">
-          <button class="active" data-category="All">All</button>
-          <button data-category="Programming">Programming</button>
-          <button data-category="Databases">Databases</button>
-          <button data-category="Web Design">Web Design</button>
-          <button data-category="Security">Security</button>
-        </div>
-        <div class="course-grid" id="courseGrid"></div>
-      </section>
-    </div>
-    <aside class="panel cart" id="cart">
-        <p class="eyebrow dark">ENROLLMENT / CHECKOUT</p><h2>Course billing</h2>
-        <p class="muted">Review selected seats</p>
-        <div id="cartItems"></div>
-        <div class="bill-row">Subtotal <strong id="subtotal">₹0.00</strong></div>
-        <div class="bill-row">GST (18%) <strong id="tax">₹0.00</strong></div>
-        <div class="bill-row total">Total <strong id="grandTotal">₹0.00</strong></div>
-        <button class="btn full" id="checkout">Pay and Continue</button>
-        <p class="muted" id="cartMessage" role="status">Demo payment only.</p>
-    </aside>
-    <section class="panel account" id="account">
-      <div>
-        <p class="eyebrow dark">YOUR LEARNING SPACE</p><h2>Student login</h2>
-        <p class="muted">Demo: student / 1234</p>
-        <form id="loginForm">
-          <label for="username">Username</label>
-          <input id="username" autocomplete="username" required>
-          <label for="password">Password</label>
-          <input id="password" type="password" required>
-          <button class="btn">Login</button>
-        </form>
-        <p id="loginMessage" role="status"></p>
-      </div>
-      <div>
-        <h2>Registration validation</h2>
-        <p class="muted">Practice form; no real account is created.</p>
-        <form id="registerForm">
-          <label for="fullname">Full name</label>
-          <input id="fullname" required>
-          <label for="email">Email</label>
-          <input id="email" type="email" required>
-          <label for="newPassword">Password (at least 8 characters)</label>
-          <input id="newPassword" type="password" minlength="8" required>
-          <button class="btn">Validate registration</button>
-        </form>
-        <p id="registerMessage" role="status"></p>
-      </div>
-    </section>
-    <section class="panel dashboard" id="dashboard">
-      <div class="section-head">
-        <div><p class="eyebrow dark">YOUR LEARNING SPACE</p><h2>Student dashboard</h2></div>
-        <button class="btn" id="logout" hidden>Logout</button>
-      </div>
-      <p id="dashboardMessage">Sign in to view your dashboard.</p>
-      <div id="studentArea" hidden>
-        <div class="stats">
-          <div><span>Courses enrolled</span><strong id="enrolled">0</strong></div>
-          <div><span>Amount paid (demo)</span><strong id="paid">₹0.00</strong></div>
-          <div><span>Latest quiz score</span><strong id="score">Not attempted</strong></div>
-        </div>
-        <h3>Your courses</h3>
-        <ul id="enrolledList"></ul>
-        <div id="learningArea" hidden>
-          <div class="learning-grid">
-            <section>
-              <h3>Learning resources &amp; lessons</h3>
-              <label for="courseSelect">Enrolled course</label>
-              <select id="courseSelect"></select>
-              <label for="lessonSelect">Lesson</label>
-              <select id="lessonSelect"></select>
-              <p id="resourceNote" class="note"></p>
-              <label for="fontSize">Text size</label>
-              <input id="fontSize" type="range" min="14" max="24" value="16">
-              <button class="btn" id="complete">Mark lesson complete</button>
-            </section>
-            <section>
-              <h3>Progress tracking</h3>
-              <progress id="progress" max="100" value="0"></progress>
-              <p id="progressText" role="status"></p>
-              <h3>Quiz and assessment</h3>
-              <form id="quizForm">
-                <fieldset>
-                  <legend>Which module stores student completion?</legend>
-                  <label><input type="radio" name="answer" value="progress" required> Progress</label>
-                  <label><input type="radio" name="answer" value="lessons"> Lessons</label>
-                  <label><input type="radio" name="answer" value="login"> Login</label>
-                  <label><input type="radio" name="answer" value="report"> Report</label>
-                </fieldset>
-                <button class="btn">Submit quiz</button>
-              </form>
-              <p id="quizMessage" role="status"></p>
-            </section>
+
+  <main id="app">
+    <section id="home" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">OPEN LEARNING / BUILT FOR EVERYONE</p>
+          <h1>Make room for your <em>next skill.</em></h1>
+          <p>Practical technology courses, accessible study tools and a clear view of your learning progress.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#catalog">Explore courses <span aria-hidden="true">↗</span></a>
+            <a class="outline" href="#account">Student sign in</a>
           </div>
+          <div class="hero-meta"><span id="courseCountMeta">4 courses</span><span>Text, audio and self-paced</span></div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/course-1.jpg" alt="Laptop displaying code on a study desk">
+          <div class="photo-tag"><span>LEARN DIFFERENTLY</span><strong>Knowledge without barriers.</strong></div>
+        </div>
+      </section>
+      <section class="featured">
+        <div class="section-heading">
+          <div><p class="eyebrow dark">COURSE COLLECTION</p><h2>Start with a strong foundation.</h2></div>
+          <a class="text-link" href="#catalog">View all courses ↗</a>
+        </div>
+        <div class="course-grid" id="featuredGrid"></div>
+      </section>
+      <section class="how-it-works">
+        <p class="eyebrow dark">HOW IT WORKS</p>
+        <div class="steps">
+          <article><span>01</span><h3>Choose a course</h3><p>Search by topic, level or format.</p></article>
+          <article><span>02</span><h3>Learn at your pace</h3><p>Use text, browser audio and adjustable reading controls.</p></article>
+          <article><span>03</span><h3>Track your growth</h3><p>Complete lessons and assessments to build progress.</p></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="catalog" class="view" hidden>
+      <div class="catalog-page">
+        <p class="eyebrow dark">THE COURSE LIBRARY</p>
+        <h1>Find your next course.</h1>
+        <div class="catalog-controls">
+          <label for="search">Search courses<input id="search" type="search" placeholder="Search by name or topic"></label>
+          <label for="categoryFilter">Category<select id="categoryFilter"><option>All</option></select></label>
+          <label for="difficultyFilter">Difficulty<select id="difficultyFilter"><option>All</option><option>Beginner</option><option>Intermediate</option></select></label>
+          <label for="sortFilter">Sort<select id="sortFilter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
+        </div>
+        <p id="catalogSummary" class="muted" aria-live="polite"></p>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <section id="course" class="view" hidden>
+      <div id="courseDetail"></div>
+    </section>
+
+    <section id="resources" class="view" hidden>
+      <div class="panel resources-panel">
+        <p class="eyebrow dark">LEARNING RESOURCES</p>
+        <h1>Study support</h1>
+        <p class="muted">These controls are available in the learning workspace.</p>
+        <div class="resource-grid">
+          <article><h2>Text lessons</h2><p>Beginner-friendly explanations with practical examples and summaries.</p></article>
+          <article><h2>Read aloud</h2><p>Browser text-to-speech reads lesson text when supported.</p></article>
+          <article><h2>Reading controls</h2><p>Adjust text size and switch to a high-contrast reading view.</p></article>
+          <article><h2>Progress tracking</h2><p>Lessons, quizzes and study activity remain saved in this browser.</p></article>
         </div>
       </div>
     </section>
+
+    <section id="account" class="view" hidden>
+      <div class="auth-layout">
+        <section class="panel auth-card">
+          <p class="eyebrow dark">STUDENT ACCESS</p><h1>Sign in</h1>
+          <p class="muted">Demo account: <strong>student</strong> / <strong>1234</strong></p>
+          <form id="loginForm">
+            <label for="username">Username</label><input id="username" autocomplete="username" required>
+            <label for="password">Password</label><div class="password-row"><input id="password" type="password" autocomplete="current-password" required><button id="togglePassword" type="button">Show</button></div>
+            <button class="btn full" type="submit">Sign in</button>
+          </form>
+          <p id="loginMessage" role="status"></p>
+        </section>
+        <section class="panel auth-card">
+          <p class="eyebrow dark">NEW PROFILE</p><h2>Create a local profile</h2>
+          <p class="muted">Creates a separate learning record in this browser. No account is sent to a server.</p>
+          <form id="registerForm">
+            <label for="fullname">Full name</label><input id="fullname" autocomplete="name" required>
+            <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+            <label for="profileUsername">Username</label><input id="profileUsername" autocomplete="username" minlength="3" required>
+            <button class="btn full" type="submit">Create profile</button>
+          </form>
+          <p id="registerMessage" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="cart" class="view" hidden>
+      <div class="panel cart-panel">
+        <p class="eyebrow dark">ENROLLMENT / CHECKOUT</p><h1>Course billing</h1>
+        <div id="cartItems"></div>
+        <div class="bill-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+        <div class="bill-row"><span>GST (18%)</span><strong id="tax">₹0.00</strong></div>
+        <div class="bill-row total"><span>Total</span><strong id="grandTotal">₹0.00</strong></div>
+        <button class="btn full" id="checkout">Complete simulated checkout</button>
+        <p class="muted" id="cartMessage" role="status">This is a demo payment. No real payment is processed.</p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="view" hidden>
+      <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true">Workspace menu</button>
+          <nav aria-label="Student workspace">
+            <a href="#dashboard" data-dashboard="overview" class="active">Overview</a>
+            <a href="#dashboard" data-dashboard="learning">My learning</a>
+            <a href="#dashboard" data-dashboard="assessments">Assessments</a>
+            <a href="#progress" data-dashboard="progress">Progress analytics</a>
+            <a href="#certificates" data-dashboard="certificates">Certificates</a>
+            <a href="#profile" data-dashboard="settings">Settings</a>
+          </nav>
+        </aside>
+        <div class="dashboard-main" id="dashboardMain"></div>
+      </div>
+    </section>
+
+    <section id="learn" class="view" hidden><div id="learningWorkspace"></div></section>
+    <section id="quiz" class="view" hidden><div id="quizWorkspace"></div></section>
+    <section id="progress" class="view" hidden><div id="progressWorkspace"></div></section>
+    <section id="certificates" class="view" hidden><div id="certificateWorkspace"></div></section>
+    <section id="profile" class="view" hidden><div id="profileWorkspace"></div></section>
   </main>
-  <footer><strong>AccessLearn.</strong><span>Accessible learning resources • 26CS101 • Team 9 · SKCET</span><span>© 2026</span></footer>
+
+  <footer>
+    <strong>AccessLearn.</strong>
+    <span>Accessible learning resources</span>
+    <span>© 2026</span>
+  </footer>
 </body>
 </html>
